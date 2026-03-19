@@ -1,13 +1,42 @@
-const e = require('express');
-const express = require('express');
+import express from 'express';
+import mongoose from 'mongoose';
+import bodyParser from 'body-parser';
+import cors from 'cors';
+import dotenv from 'dotenv';
+
+import clinicRouter from './routes/clinicRoute.js';
+
 const app = express();
-require('dotenv').config();
+app.use(cors());
+app.use(bodyParser.json());
+dotenv.config();
+
+app.use('/api/clinic', clinicRouter);
+
+
 const port = process.env.PORT || 3000;
 
-app.get('/', (req, res) => {
-  res.send('Hello World!');
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'Server is running', message: 'Hello World!' });
 });
 
-app.listen(port, () => {
-  console.log(`Server running at http://localhost:${port}`);
-});
+app.use(bodyParser.json());
+
+const mongoURI = process.env.MONGO_URI;
+
+mongoose
+  .connect(mongoURI)
+  .then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(port, () => {
+      console.log(`Server.js running at http://localhost:${port}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Error connecting to MongoDB:", err);
+  });
+
+export default app;
+// app.listen(port, () => {
+//   console.log(`Server.js running at http://localhost:${port}`);
+// });
