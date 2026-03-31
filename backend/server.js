@@ -4,15 +4,14 @@ import bodyParser from 'body-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
-import clinicRouter from './routes/clinicRoute.js';
+import clinicUserRouter from './routes/clinicUserRoute.js';
 
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
 dotenv.config();
 
-app.use('/api/clinic', clinicRouter);
-
+app.use('/api/clinic/', clinicUserRouter);
 
 const port = process.env.PORT || 3000;
 
